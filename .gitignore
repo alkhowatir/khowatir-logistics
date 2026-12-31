@@ -1,0 +1,45 @@
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+auth.json
+
+# Logs & Temporary Files
+*.log
+debug.log
+error_log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Database Dumps & Archives
+*.sql
+*.sqlite
+*.db
+*.zip
+*.tar.gz
+*.rar
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE / Editor Directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Dependencies & Build Caches (if added in the future)
+node_modules/
+vendor/
+.cache/

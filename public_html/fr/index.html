@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/jpeg" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khowatir Logistics — Solutions Logistiques Mondiales Guidés par la Confiance</title>
+<meta name="description" content="Fret aérien et maritime, dédouanement, transit et transport terrestre spécialisé. Service porte à porte avec un professionnalisme de classe mondiale.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─── TOKENS ─── */
+:root {
+    --navy:    #ffffff;
+  --navy2:   #ffffff;
+  --navy3:   #1a3a6b;
+  --amber:   #c8851e;
+  --amber2:  #e09a35;
+  --amber3:  #f5b042;
+  --white:   #ffffff;
+  --off:     #f2f4f8;
+  --off2:    #e8ecf3;
+  --text:    #0e1a2e;
+  --muted:   #64748b;
+  --light:   #94a3b8;
+  --border:  rgba(14,26,46,.08);
+  --trans:   .22s cubic-bezier(.4,0,.2,1);
+  --r:       6px;
+  --rl:      12px;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Cairo', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ─── TYPOGRAPHY ─── */
+.display { font-family: 'Syne', sans-serif; }
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+
+/* ─── NAV ─── *//* ─── NAV ─── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 84px;
+  display: flex; align-items: center;
+  padding: 0 5vw;
+  background: transparent;
+  transition: background var(--trans), box-shadow var(--trans), height var(--trans);
+}
+#nav.scrolled {
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(14,26,46,.08), 0 2px 12px rgba(14,26,46,.07);
+  height: 84px;
+}
+.nav-inner {
+  width: 100%; max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--text);
+}
+.nav-logo .logo-mark {
+  width: 42px; height: 42px;
+  background: var(--navy3);
+  border: 1px solid rgba(200,133,30,.3);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo .logo-mark svg { width: 36px; height: 36px; }
+.nav-logo .logo-sub {
+  font-size: .8rem; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase;
+  color: var(--amber3);
+  display: block;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 2px;
+  list-style: none;
+}
+.nav-links li { white-space: nowrap; }
+.nav-links a {
+  display: block;
+  padding: .45rem .85rem;
+  font-size: .9rem; font-weight: 600;
+  color: rgba(14,26,46,.72);
+  border-radius: var(--r);
+  transition: color var(--trans), background var(--trans);
+}
+.nav-links a:hover { color: var(--amber); background: rgba(200,133,30,.07); }
+.nav-links a.active { color: var(--amber); }
+/* .lang-switch removed (replaced by .lang-selector) */
+.nav-cta {
+  padding: .42rem 1.1rem;
+  background: var(--amber); color: var(--white);
+  border-radius: var(--r);
+  font-size: .85rem; font-weight: 700;
+  transition: background var(--trans), transform var(--trans);
+  margin-left: 10px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.nav-cta:hover { background: var(--amber2); transform: translateY(-1px); }
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  width: 36px; height: 36px;
+  align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: all var(--trans);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+#mobile-menu {
+  display: none;
+  position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 899;
+  background: rgba(255,255,255,.99);
+  padding: 2rem 5vw;
+  flex-direction: column; gap: 4px;
+}
+#mobile-menu.open { display: flex; }
+#mobile-menu a {
+  color: rgba(14,26,46,.8);
+  font-size: 1.1rem; font-weight: 700;
+  padding: .9rem 1rem;
+  border-radius: var(--r);
+  border-bottom: 1px solid rgba(14,26,46,.07);
+  transition: background var(--trans);
+}
+#mobile-menu a.active { color: var(--amber); font-weight: 700; }
+#mobile-menu a:hover { background: rgba(200,133,30,.08); color: var(--amber); }
+#mobile-menu .mob-cta {
+  margin-top: 1.5rem;
+  padding: .9rem; text-align: center;
+  background: var(--amber); color: var(--white); font-weight: 700;
+  border-radius: var(--r);
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: #f8f9fb;
+  padding: 120px 5vw 80px;
+  background-image: linear-gradient(135deg, rgba(248,249,251,.88) 0%, rgba(240,243,248,.94) 100%), url("../images/51.webp");
+  background-size: cover; background-position: center; background-blend-mode: normal;
+}
+
+/* animated grid background */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(200,133,30,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,133,30,.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: gridDrift 20s linear infinite;
+}
+@keyframes gridDrift { to { background-position: 72px 72px; } }
+
+/* diagonal accent */
+.hero-diagonal {
+  position: absolute; right: -10%; top: -5%;
+  width: 55%; height: 110%;
+  background: linear-gradient(145deg, #e8edf5 0%, #f0f3f8 100%);
+  clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute; right: 5%; top: 20%;
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse, rgba(200,133,30,.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--amber3); margin-bottom: 1.5rem;
+}
+.hero-badge::before {
+  content: ''; width: 24px; height: 2px; background: var(--amber);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+.hero h1 .line2 { color: var(--amber3); }
+.hero h1 .line3 {
+  display: block;
+  -webkit-text-stroke: 1px rgba(255,255,255,.3);
+  color: transparent;
+  font-size: .78em;
+}
+
+.hero-sub {
+  font-size: 1.1rem; line-height: 1.75;
+  color: rgba(14,26,46,.62);
+  max-width: 520px; margin-bottom: 2.5rem;
+}
+
+.hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: .9rem 2rem;
+  background: var(--amber); color: var(--white);
+  border-radius: var(--r);
+  font-weight: 700; font-size: .95rem; letter-spacing: .03em;
+  transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+}
+.btn-primary:hover {
+  background: var(--amber2); transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(200,133,30,.4);
+}
+.btn-primary svg { width: 18px; height: 18px; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: .9rem 1.6rem;
+  border: 1.5px solid rgba(14,26,46,.3); color: rgba(14,26,46,.85);
+  border-radius: var(--r);
+  font-weight: 600; font-size: .95rem;
+  transition: border-color var(--trans), background var(--trans);
+}
+.btn-ghost:hover { border-color: rgba(14,26,46,.5); background: rgba(14,26,46,.06); }
+
+/* hero stats */
+.hero-stats {
+  display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.hero-stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800; color: var(--amber3);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: .75rem; color: rgba(14,26,46,.5);
+  text-transform: uppercase; letter-spacing: .1em; margin-top: .3rem;
+}
+
+/* hero visual */
+.hero-visual {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.service-pill {
+  display: flex; align-items: center; gap: 12px;
+  padding: 1rem 1.4rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--rl);
+  color: var(--white);
+  transition: background var(--trans), border-color var(--trans), transform var(--trans);
+  opacity: 0; transform: translateX(30px);
+  animation: pillIn .5s var(--trans) forwards;
+}
+.service-pill:hover { background: rgba(255,255,255,.07); border-color: rgba(200,133,30,.35); transform: translateX(-3px); }
+.service-pill:nth-child(1) { animation-delay: .15s; }
+.service-pill:nth-child(2) { animation-delay: .3s; }
+.service-pill:nth-child(3) { animation-delay: .45s; }
+.service-pill:nth-child(4) { animation-delay: .6s; }
+.service-pill:nth-child(5) { animation-delay: .75s; }
+@keyframes pillIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+.pill-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(200,133,30,.15);
+  display: flex; align-items: center; justify-content: center;
+}
+.pill-icon svg { width: 22px; height: 22px; stroke: var(--amber3); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pill-name { font-weight: 600; font-size: .93rem; margin-bottom: .18rem; }
+.pill-desc { font-size: .78rem; color: rgba(255,255,255,.45); }
+.pill-tag {
+  margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--amber);
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 7rem 5vw; }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+.eyebrow {
+  font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: .75rem;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800; color: var(--text);
+  letter-spacing: -.02em; line-height: 1.15;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--muted); line-height: 1.7;
+  max-width: 540px; margin-top: .75rem;
+}
+
+/* ─── ABOUT STRIP ─── */
+.about { background: var(--off); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.about-text .section-sub { max-width: 480px; margin-top: 1.25rem; }
+.about-text p {
+  font-size: 1.05rem; line-height: 1.8; color: #3a4a60; margin-top: 1.25rem;
+}
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem;
+}
+.pillar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 1.25rem;
+  transition: box-shadow var(--trans), border-color var(--trans);
+}
+.pillar:hover { box-shadow: 0 8px 24px rgba(0,0,0,.06); border-color: rgba(200,133,30,.3); }
+.pillar-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem; font-weight: 800; color: var(--amber);
+  line-height: 1; margin-bottom: .5rem;
+}
+.pillar-label { font-size: .9rem; font-weight: 600; color: var(--text); }
+.pillar-note { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+/* about visual */
+.about-visual {
+  position: relative;
+}
+.about-card {
+  background: var(--navy3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  color: var(--white);
+  position: relative; overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(ellipse, rgba(200,133,30,.22) 0%, transparent 65%);
+}
+.about-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800; margin-bottom: .5rem;
+}
+.about-card-body {
+  font-size: .92rem; line-height: 1.75; color: rgba(14,26,46,.62);
+  margin-bottom: 2rem;
+}
+.about-line {
+  display: flex; align-items: center; gap: 10px;
+  padding: .75rem 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: .88rem; color: rgba(255,255,255,.7);
+}
+.about-line svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+/* ─── SERVICES ─── */
+.services { background: var(--white); }
+.services-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.service-card {
+  background: var(--off);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 2rem 1.75rem;
+  position: relative; overflow: hidden;
+  transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--amber);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--trans);
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.09);
+  border-color: rgba(200,133,30,.25);
+}
+.service-card:hover::after { transform: scaleX(1); }
+.card-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: rgba(200,133,30,.1);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.card-icon svg { width: 26px; height: 26px; stroke: var(--amber); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 {
+  font-size: 1.1rem; font-weight: 700; color: var(--text);
+  margin-bottom: .75rem;
+}
+.service-card p {
+  font-size: .9rem; line-height: 1.7; color: var(--muted);
+}
+.service-card .card-bullets {
+  list-style: none; margin-top: 1rem;
+}
+.service-card .card-bullets li {
+  font-size: .83rem; color: var(--muted);
+  padding: .3rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+.service-card .card-bullets li::before {
+  content: '';
+  position: absolute; left: 0; top: .65rem;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber);
+}
+.service-card.featured { background: var(--navy3); border-color: transparent; }
+.service-card.featured h3,
+.service-card.featured p,
+.service-card.featured .card-bullets li { color: rgba(255,255,255,.75); }
+.service-card.featured h3 { color: var(--white); }
+.service-card.featured::after { background: var(--amber3); }
+.service-card.featured .card-icon { background: rgba(200,133,30,.2); }
+
+/* ─── WHY US ─── */
+.why { background: var(--off); }
+.why .section-title,
+.why .eyebrow { color: var(--text); }
+.why .eyebrow { color: var(--amber); }
+.why .section-sub { color: var(--muted); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.why-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 1.75rem 1.5rem;
+  transition: background var(--trans), border-color var(--trans);
+}
+.why-card:hover { background: var(--off); border-color: rgba(200,133,30,.3); }
+.why-card-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px; background: rgba(200,133,30,.1);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.why-card-icon svg { width: 24px; height: 24px; stroke: var(--amber); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.why-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+.why-card p { font-size: .85rem; line-height: 1.65; color: var(--muted); }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background: var(--amber);
+  padding: 5rem 5vw;
+  text-align: center;
+}
+.cta-band h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--white); margin-bottom: 1rem;
+}
+.cta-band p {
+  font-size: 1.1rem; color: rgba(255,255,255,.8);
+  max-width: 520px; margin: 0 auto 2rem;
+}
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: .9rem 2rem;
+  background: var(--white); color: var(--amber);
+  border-radius: var(--r);
+  font-weight: 700; font-size: .95rem;
+  transition: background var(--trans), transform var(--trans);
+}
+.btn-white:hover { background: var(--off); transform: translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy3);
+  padding: 4rem 5vw 2rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 2rem;
+}
+.footer-brand .logo-sub { color: var(--amber3); }
+.footer-brand .nav-logo { align-items: flex-start; }
+.footer-brand p {
+  font-size: .88rem; color: rgba(255,255,255,.45);
+  line-height: 1.7; margin-top: 1rem; max-width: 260px;
+}
+.footer-contact {
+  margin-top: 1.5rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.footer-contact a {
+  font-size: .83rem; color: rgba(255,255,255,.55);
+  display: flex; align-items: center; gap: 7px;
+  transition: color var(--trans);
+}
+.footer-contact a:hover { color: var(--amber3); }
+.footer-contact a svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+.footer-col h5 {
+  font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  margin-bottom: 1.25rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.footer-col ul li { font-size: .88rem; color: rgba(255,255,255,.55); }
+.footer-col ul a {
+  font-size: .88rem; color: rgba(255,255,255,.55);
+  transition: color var(--trans);
+}
+.footer-col ul a:hover { color: var(--white); }
+[data-theme="dark"] .footer-col ul a:hover { color: var(--amber3) !important; }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: .8rem; color: rgba(255,255,255,.3);
+  flex-wrap: wrap; gap: .5rem;
+}
+.footer-bottom a { color: rgba(255,255,255,.45); transition: color var(--trans); }
+.footer-bottom a:hover { color: var(--white); }
+
+/* ─── ANIMATIONS ─── */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .6s var(--trans), transform .6s var(--trans);
+}
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-visual { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 5rem 5vw; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .services-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ─── SERVICES STRIP ─── */
+.services-strip { background: var(--off); padding: 5rem 5vw; }
+.strip-header { text-align: center; margin-bottom: 3rem; }
+.strip-header .section-sub { max-width: 560px; margin: .75rem auto 0; }
+.strip-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  max-width: 1280px; margin: 0 auto;
+}
+.strip-card {
+  display: flex; flex-direction: column;
+  border-radius: var(--rl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--white);
+  text-decoration: none; color: inherit;
+  transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+}
+.strip-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,.1); border-color: rgba(200,133,30,.3); }
+.strip-card-img {
+  height: 160px;
+  background-size: cover; background-position: center;
+  background-color: var(--navy3);
+}
+.strip-card-body { padding: 1.5rem; flex: 1; }
+.strip-card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(200,133,30,.1);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+}
+.strip-card-icon svg { width: 22px; height: 22px; stroke: var(--amber); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.strip-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+.strip-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+@media (max-width: 900px) { .strip-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 540px) { .strip-grid { grid-template-columns: 1fr; } }
+
+
+
+/* ─── BACK TO TOP ─── */
+#back-to-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--navy3);
+  border: 2px solid rgba(200,133,30,.35);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; cursor: pointer;
+  transition: opacity .3s, visibility .3s, background .3s, transform .3s;
+  z-index: 888; box-shadow: 0 4px 20px rgba(0,0,0,.2);
+}
+#back-to-top.visible { opacity: 1; visibility: visible; }
+#back-to-top:hover { background: var(--amber); transform: translateY(-3px); border-color: transparent; }
+#back-to-top svg { width: 20px; height: 20px; stroke: var(--amber); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+#back-to-top:hover svg { stroke: var(--white); }
+/* RTL: left side for Arabic pages */
+[dir="rtl"] #back-to-top { right: auto; left: 28px; }
+
+    /* ─── CURSOR RULES ─── */
+    input, textarea { cursor: text; }
+    button, a, select, label, [role="button"], .clickable { cursor: pointer; }
+  
+
+/* ─── NAV ACTIVE + HOVER GOLD FIX ─── */
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--amber) !important;
+  background: rgba(200,133,30,.09) !important;
+}
+.nav-links a.active {
+  color: var(--amber) !important;
+  background: rgba(200,133,30,.07) !important;
+  font-weight: 700 !important;
+}
+#mobile-menu a:hover { color: var(--amber) !important; background: rgba(200,133,30,.09) !important; }
+#mobile-menu a.active { color: var(--amber) !important; font-weight: 700 !important; }
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a:focus-visible { color: var(--amber3) !important; background: rgba(200,133,30,.13) !important; }
+[data-theme="dark"] .nav-links a.active { color: var(--amber3) !important; background: rgba(200,133,30,.11) !important; }
+[data-theme="dark"] #mobile-menu a:hover { color: var(--amber3) !important; background: rgba(200,133,30,.13) !important; }
+[data-theme="dark"] #mobile-menu a.active { color: var(--amber3) !important; }
+/* ── TRAIL CURSOR ── */
+.cursor-trail { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 9998; }
+.cursor-trail-dot { position: absolute; border-radius: 999px; background: rgba(200,133,30,1); pointer-events: none; }
+@media (pointer: coarse) { .cursor-trail { display: none; } }
+
+
+/* ════════════════════════════════════════
+   SHARED ADDITIONS: WIDTH + DARK MODE + LANG GLOBE
+   ════════════════════════════════════════ */
+
+/* ── 1. WIDEN: increase content width and reduce side padding ── */
+.nav-inner,
+.section-inner,
+.hero-inner,
+.strip-grid,
+.stats-inner,
+.footer-inner {
+  max-width: 1440px !important;
+}
+section { padding: 7rem 3vw !important; }
+#nav { padding: 0 3vw !important; }
+.services-strip { padding: 5rem 3vw !important; }
+.stats-band { padding: 4.5rem 3vw !important; }
+.services-section { padding: 6rem 3vw !important; }
+.why-band { padding: 6rem 3vw !important; }
+.cta-band { padding: 5rem 3vw !important; }
+footer { padding: 4rem 3vw 2rem !important; }
+.footer-inner { padding: 4.5rem 3vw 0 !important; }
+.hero { padding: 120px 3vw 80px !important; }
+
+/* ── 2. DARK MODE TOKENS ── */
+[data-theme="dark"] {
+  --white:   #0f1520;
+  --off:     #131c2b;
+  --off2:    #1a2538;
+  --text:    #e8edf5;
+  --muted:   #94a3b8;
+  --light:   #64748b;
+  --border:  rgba(255,255,255,.09);
+  --navy3:   #1e3d6e;
+}
+
+/* ── 3. DARK MODE: body & backgrounds ── */
+[data-theme="dark"] body { background: #0f1520; color: #e8edf5; }
+[data-theme="dark"] #nav.scrolled {
+  background: rgba(15,21,32,.97) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 2px 12px rgba(0,0,0,.3);
+}
+[data-theme="dark"] #nav:not(.scrolled) {
+  background: rgba(15,21,32,.55) !important;
+  backdrop-filter: blur(8px);
+}
+[data-theme="dark"] #mobile-menu {
+  background: rgba(15,21,32,.99) !important;
+}
+[data-theme="dark"] #mobile-menu a { color: rgba(232,237,245,.8) !important; border-color: rgba(255,255,255,.07) !important; }
+[data-theme="dark"] #mobile-menu a.active { color: var(--amber); font-weight: 700; }
+#mobile-menu a:hover { background: rgba(200,133,30,.12) !important; color: var(--amber3) !important; }
+
+/* Nav links */
+[data-theme="dark"] .nav-links a { color: rgba(232,237,245,.72) !important; }
+[data-theme="dark"] .nav-links a:hover { color: var(--amber3) !important; background: rgba(200,133,30,.12) !important; }
+[data-theme="dark"] .hamburger span { background: #e8edf5 !important; }
+
+/* Sections / cards */
+[data-theme="dark"] .about { background: #131c2b !important; }
+[data-theme="dark"] .services { background: #0f1520 !important; }
+[data-theme="dark"] .why { background: #131c2b !important; }
+[data-theme="dark"] .services-strip { background: #131c2b !important; }
+[data-theme="dark"] .why-band { background: #0f1520 !important; }
+[data-theme="dark"] .services-section { background: #0f1520 !important; }
+[data-theme="dark"] .stats-band { background: #131c2b !important; }
+
+[data-theme="dark"] .service-card { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] .service-card h3 { color: #e8edf5 !important; }
+[data-theme="dark"] .service-card p { color: #94a3b8 !important; }
+[data-theme="dark"] .service-card .card-bullets li { color: #94a3b8 !important; }
+[data-theme="dark"] .service-card.featured { background: #1e3d6e !important; }
+
+[data-theme="dark"] .why-card { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] .why-card h4 { color: #e8edf5 !important; }
+[data-theme="dark"] .why-card p { color: #94a3b8 !important; }
+[data-theme="dark"] .why-card:hover { background: #1a2538 !important; }
+
+[data-theme="dark"] .pillar { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] .pillar-label { color: #e8edf5 !important; }
+[data-theme="dark"] .pillar-note { color: #94a3b8 !important; }
+
+[data-theme="dark"] .strip-card { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] .strip-card h3 { color: #e8edf5 !important; }
+[data-theme="dark"] .strip-card p { color: #94a3b8 !important; }
+
+[data-theme="dark"] .about-text p { color: #94a3b8 !important; }
+[data-theme="dark"] .section-title { color: #e8edf5 !important; }
+[data-theme="dark"] .section-sub { color: #94a3b8 !important; }
+[data-theme="dark"] .hero-sub { color: rgba(232,237,245,.72) !important; }
+[data-theme="dark"] .stat-label { color: #94a3b8 !important; }
+[data-theme="dark"] .svc-body h3 { color: #e8edf5 !important; }
+[data-theme="dark"] .svc-body .svc-desc { color: #94a3b8 !important; }
+[data-theme="dark"] .svc-bullets li { color: #e8edf5 !important; }
+[data-theme="dark"] .svc-item { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+
+[data-theme="dark"] .hero-stat-val { color: var(--amber3) !important; }
+[data-theme="dark"] .hero-stat-label { color: #e2e8f0 !important; }
+[data-theme="dark"] .hero h1 { color: #e8edf5 !important; }
+[data-theme="dark"] .hero h1 .line3 { color: transparent !important; }
+
+/* Hero & page header: dim background images in dark */
+[data-theme="dark"] .hero,
+[data-theme="dark"] header.hero { position: relative; }
+[data-theme="dark"] .hero::after,
+[data-theme="dark"] header.hero::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(8,13,22,.28) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+[data-theme="dark"] .hero-inner,
+[data-theme="dark"] .hero-content,
+[data-theme="dark"] .hero > .section-inner {
+  position: relative !important;
+  z-index: 3 !important;
+}
+[data-theme="dark"] .hero-bg { filter: brightness(0.58) !important; }
+[data-theme="dark"] .hero-diagonal { background: linear-gradient(145deg, #1a2538 0%, #131c2b 100%) !important; }
+[data-theme="dark"] .about-card { background: #1e3d6e !important; }
+[data-theme="dark"] .about-card .about-card-body { color: rgba(232,237,245,.65) !important; }
+[data-theme="dark"] .about-line { border-top-color: rgba(255,255,255,.08) !important; color: rgba(232,237,245,.7) !important; }
+
+/* contact form dark */
+[data-theme="dark"] .contact-form,
+[data-theme="dark"] .contact-card { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] input, [data-theme="dark"] textarea, [data-theme="dark"] select {
+  background: #1a2538 !important; color: #e8edf5 !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+[data-theme="dark"] input::placeholder, [data-theme="dark"] textarea::placeholder { color: #64748b !important; }
+[data-theme="dark"] label { color: #94a3b8 !important; }
+[data-theme="dark"] .field-label { color: #94a3b8 !important; }
+
+/* about page dark */
+[data-theme="dark"] .timeline-item, [data-theme="dark"] .value-card,
+[data-theme="dark"] .team-card, [data-theme="dark"] .cert-card { background: #131c2b !important; border-color: rgba(255,255,255,.09) !important; }
+[data-theme="dark"] .value-card h3, [data-theme="dark"] .team-card h4 { color: #e8edf5 !important; }
+[data-theme="dark"] .value-card p, [data-theme="dark"] .team-card p { color: #94a3b8 !important; }
+[data-theme="dark"] .tl-dot { background: var(--amber) !important; }
+[data-theme="dark"] .timeline-item::before { background: rgba(255,255,255,.1) !important; }
+[data-theme="dark"] .milestone-num { color: var(--amber3) !important; }
+[data-theme="dark"] .cert-icon { background: rgba(200,133,30,.18) !important; }
+[data-theme="dark"] .hero-breadcrumb a { color: rgba(232,237,245,.55) !important; }
+[data-theme="dark"] footer { background: #0a0f1a !important; }
+
+/* ── 4. THEME TOGGLE BUTTON ── */
+#theme-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(14,26,46,.18);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background .22s, border-color .22s, color .22s;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+#theme-toggle:hover { background: rgba(14,26,46,.07); border-color: rgba(14,26,46,.35); }
+[data-theme="dark"] #theme-toggle { border-color: rgba(255,255,255,.2); color: #e8edf5; }
+[data-theme="dark"] #theme-toggle:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.35); }
+.theme-icon-sun, .theme-icon-moon { width: 18px; height: 18px; display: none; }
+[data-theme="dark"] .theme-icon-moon { display: block; }
+[data-theme="dark"] .theme-icon-sun  { display: none; }
+html:not([data-theme="dark"]) .theme-icon-sun  { display: block; }
+html:not([data-theme="dark"]) .theme-icon-moon { display: none; }
+html:not([data-theme="dark"]) #theme-toggle { color: var(--amber); border-color: rgba(200,133,30,.35); }
+html:not([data-theme="dark"]) #theme-toggle:hover { background: rgba(200,133,30,.08); border-color: var(--amber); }
+
+/* ── 5. GLOBE LANGUAGE SWITCHER ── */
+.footer-bottom .lang-link-ar,
+.footer-bottom > a[href*="_ar"],
+.footer-bottom > a[href*="ar/"],
+.footer-bottom > a[href*="index_ar"] { display: none !important; }
+
+/* footer address plain text */
+.footer-addr-plain { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.9; }
+
+/* FIX-v5-about-card-body-light */
+.about-card-body { color: rgba(255,255,255,.75) !important; }
+
+/* FIX-v5-about-card-title-dark */
+[data-theme="dark"] .about-card .about-card-title { color: #e8edf5 !important; }
+
+/* FIX-v5-footer-link-hover-gold */
+.footer-col ul a:hover { color: var(--amber3) !important; }
+.footer-addr-span { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.9; display: block; cursor: default; }
+
+/* FIX-v5-overflow-stop */
+html, body { max-height: 100%; overflow-y: auto; }
+footer { position: relative; }
+/* v12-logo-img */
+.nav-logo .logo-mark { background: transparent !important; border: none !important; padding: 0; width: auto; height: auto; }
+.logo-img { display: block; height: 44px; width: auto; object-fit: contain; flex-shrink: 0; }
+.footer-brand .logo-img { height: 70px; width: auto; }
+@media (max-width: 768px) { .logo-img { height: 38px; } .footer-brand .logo-img { height: 60px; } }
+@media (max-width: 480px) { .logo-img { height: 32px; } .footer-brand .logo-img { height: 52px; } }
+
+.nav-logo .logo-mark { background: transparent !important; border: none !important; padding: 0; width: auto; height: auto; }
+
+/* v16-footer-logo-lightmode-bg */
+.footer-brand .logo-mark {
+  background: rgba(255,255,255,0.90) !important;
+  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  height: auto !important;
+}
+[data-theme="dark"] .footer-brand .logo-mark {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* ═══ LANGUAGE SELECTOR (v2) ═══ */
+/* ── Language Selector (modal card) v2 ── */
+.lang-selector { position: relative; margin-left: 8px; }
+
+.lang-selector-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: .32rem .7rem .32rem .5rem;
+  border: 1.5px solid rgba(14,26,46,.16);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-size: .82rem; font-weight: 600;
+  color: var(--text);
+  transition: background .2s, border-color .2s;
+  white-space: nowrap; font-family: inherit; line-height: 1;
+}
+.lang-selector-btn:hover {
+  background: rgba(14,26,46,.06);
+  border-color: rgba(14,26,46,.32);
+}
+.lang-selector-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+[data-theme="dark"] .lang-selector-btn { color: rgba(232,237,245,.85); border-color: rgba(255,255,255,.22); }
+[data-theme="dark"] .lang-selector-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.38); }
+
+.lang-selector-flag { font-size: 1.15rem; line-height: 1; flex-shrink: 0; }
+.lang-selector-name { font-size: .82rem; font-weight: 600; }
+.lang-selector-chevron {
+  width: 12px; height: 12px; margin-left: 1px; flex-shrink: 0;
+  transition: transform .22s ease; color: currentColor; opacity: .65;
+}
+.lang-selector.open .lang-selector-chevron { transform: rotate(180deg); }
+
+/* Overlay */
+.lang-modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(8,17,31,.55);
+  backdrop-filter: blur(3px);
+  z-index: 9998;
+}
+.lang-modal-overlay.open { display: block; animation: langOverlayIn .2s ease forwards; }
+@keyframes langOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Card */
+.lang-modal-card {
+  display: none;
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(.95);
+  width: min(480px, 92vw);
+  background: linear-gradient(160deg, #fdf6ec 0%, #faf0e0 40%, #f5e8cc 100%);
+  border: 2px solid #c8851e;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(200,133,30,.15),
+    0 8px 32px rgba(200,133,30,.18),
+    0 32px 72px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  z-index: 9999; overflow: hidden;
+}
+.lang-modal-card.open { display: block; animation: langCardIn .24s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes langCardIn {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(.95); }
+  to   { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+[data-theme="dark"] .lang-modal-card {
+  background: linear-gradient(160deg, #1a2538 0%, #1e2d42 50%, #17253d 100%);
+  border-color: #c8851e;
+  box-shadow:
+    0 0 0 1px rgba(200,133,30,.3),
+    0 8px 32px rgba(200,133,30,.12),
+    0 32px 72px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Header */
+.lang-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 1.5rem .9rem;
+  border-bottom: 1px solid rgba(200,133,30,.2);
+}
+.lang-card-header h3 {
+  font-size: .78rem; font-weight: 900; letter-spacing: .12em;
+  color: #0e1a2e; text-transform: uppercase; margin: 0;
+}
+[data-theme="dark"] .lang-card-header h3 { color: rgba(232,237,245,.92); }
+
+.lang-close-btn {
+  width: 26px; height: 26px;
+  border: 1.5px solid rgba(200,133,30,.4);
+  border-radius: 50%;
+  background: rgba(200,133,30,.08);
+  cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  color: #0e1a2e; transition: background .15s, border-color .15s, color .15s;
+  line-height: 1; padding: 0;
+}
+.lang-close-btn:hover { background: var(--amber); border-color: var(--amber); color: #fff; }
+[data-theme="dark"] .lang-close-btn { color: rgba(232,237,245,.8); background: rgba(200,133,30,.12); }
+[data-theme="dark"] .lang-close-btn:hover { background: var(--amber3); border-color: var(--amber3); color: #0e1a2e; }
+
+/* Options grid */
+.lang-options-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: .55rem; padding: 1.1rem 1.5rem 1.4rem;
+}
+
+.lang-option-item {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .65rem .85rem;
+  border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  border: 1.5px solid rgba(200,133,30,.15);
+  background: rgba(255,255,255,.5);
+  transition: background .17s, border-color .17s, box-shadow .17s;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.lang-option-item:hover {
+  background: rgba(255,255,255,.85);
+  border-color: rgba(200,133,30,.55);
+  box-shadow: 0 2px 10px rgba(200,133,30,.18);
+}
+.lang-option-item.active {
+  background: rgba(200,133,30,.18);
+  border-color: var(--amber);
+  box-shadow: 0 2px 12px rgba(200,133,30,.28);
+}
+[data-theme="dark"] .lang-option-item {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(200,133,30,.2);
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+[data-theme="dark"] .lang-option-item:hover {
+  background: rgba(255,255,255,.09);
+  border-color: rgba(200,133,30,.5);
+  box-shadow: 0 2px 10px rgba(200,133,30,.15);
+}
+[data-theme="dark"] .lang-option-item.active {
+  background: rgba(200,133,30,.2);
+  border-color: var(--amber3);
+  box-shadow: 0 2px 12px rgba(200,133,30,.22);
+}
+
+.lang-flag-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.8);
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+[data-theme="dark"] .lang-flag-circle { border-color: rgba(255,255,255,.15); }
+
+.lang-label-group { display: flex; flex-direction: column; gap: 1px; }
+.lang-native { font-size: .86rem; font-weight: 700; color: #0e1a2e; line-height: 1.25; }
+.lang-translated { font-size: .72rem; font-weight: 500; color: #0e1a2e; opacity: .5; line-height: 1.2; }
+[data-theme="dark"] .lang-native { color: rgba(232,237,245,.92); }
+[data-theme="dark"] .lang-translated { color: rgba(232,237,245,.5); }
+.lang-option-item.active .lang-native { color: var(--amber); }
+[data-theme="dark"] .lang-option-item.active .lang-native { color: var(--amber3); }
+
+/* RTL */
+[dir="rtl"] .lang-selector { margin-left: 0; margin-right: 8px; }
+[dir="rtl"] .lang-card-header,
+[dir="rtl"] .lang-option-item { direction: rtl; }
+
+/* .lang-globe legacy rule removed */
+
+/* Mobile menu lang links */
+/* Mobile lang separator */
+#mobile-menu .mob-lang-separator {
+  display: block;
+  height: 1px;
+  background: rgba(200,133,30,.2);
+  margin: .5rem 1rem;
+  border: none;
+}
+/* Mobile lang link base */
+#mobile-menu a.mob-lang-item {
+  font-size: .92rem;
+  font-weight: 600;
+  color: rgba(14,26,46,.6);
+  padding: .65rem 1rem;
+  border-bottom: 1px solid rgba(14,26,46,.05);
+}
+#mobile-menu a.mob-lang-item:hover {
+  color: var(--amber);
+  background: rgba(200,133,30,.07);
+}
+/* Active (current) lang */
+#mobile-menu a.mob-lang-active {
+  color: var(--amber);
+  font-weight: 700;
+  pointer-events: none;
+  font-size: .92rem;
+}
+[data-theme="dark"] #mobile-menu a.mob-lang-item { color: rgba(232,237,245,.55); }
+[data-theme="dark"] #mobile-menu a.mob-lang-item:hover { color: var(--amber3); background: rgba(200,133,30,.1); }
+[data-theme="dark"] #mobile-menu a.mob-lang-active { color: var(--amber3); }
+/* ═══════════════════════════════ */
+
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav" role="navigation" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a href="/fr/index.html" class="nav-logo" aria-label="Khowatir Logistics - Home">
+      <div class="logo-mark" aria-hidden="true">
+        <img src="../images/56.webp" alt="Khowatir Logistics" class="logo-img">
+      </div>
+      <div>
+        <span class="logo-sub">Votre passerelle vers le monde</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="/fr/index.html" class="active">Accueil</a></li>
+      <li><a href="/fr/about.html">Qui Sommes-Nous</a></li>
+      <li><a href="/fr/services.html">Services</a></li>
+      <li><a href="/fr/contact.html">Contact</a></li>
+      
+        <li class="lang-selector">
+        <button class="lang-selector-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Sélectionner la langue">
+          <img src="https://flagcdn.com/w80/fr.png" alt="" class="lang-selector-flag" width="20" height="20" style="border-radius:50%;object-fit:cover;" loading="lazy">
+          <span class="lang-selector-name">Français</span>
+          <svg class="lang-selector-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+      </li>
+</ul>
+    <a href="/fr/contact.html" class="nav-cta">Obtenir un Devis</a>
+    <button id="theme-toggle" aria-label="Mode sombre">
+      <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Basculer le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<!-- Language Modal -->
+<div class="lang-modal-overlay" id="langModalOverlay" aria-hidden="true"></div>
+<div class="lang-modal-card" id="langModalCard" role="dialog" aria-modal="true" aria-label="Sélectionner la langue">
+  <div class="lang-card-header">
+    <h3>SELECT YOUR LANGUAGE</h3>
+    <button class="lang-close-btn" id="langClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="lang-options-grid" role="listbox">
+    <a href="/index.html" class="lang-option-item" role="option" aria-selected="false">
+      <img src="https://flagcdn.com/w80/gb.png" alt="" class="lang-flag-circle" width="40" height="40" loading="lazy">
+      <div class="lang-label-group">
+        <span class="lang-native">English</span>
+        <span class="lang-translated">English</span>
+      </div>
+    </a>
+    <a href="/ar/index.html" class="lang-option-item" role="option" aria-selected="false">
+      <img src="https://flagcdn.com/w80/sa.png" alt="" class="lang-flag-circle" width="40" height="40" loading="lazy">
+      <div class="lang-label-group">
+        <span class="lang-native">العربية</span>
+        <span class="lang-translated">Arabic</span>
+      </div>
+    </a>
+    <a href="/es/index.html" class="lang-option-item" role="option" aria-selected="false">
+      <img src="https://flagcdn.com/w80/es.png" alt="" class="lang-flag-circle" width="40" height="40" loading="lazy">
+      <div class="lang-label-group">
+        <span class="lang-native">Español</span>
+        <span class="lang-translated">Spanish</span>
+      </div>
+    </a>
+    <a href="#" class="lang-option-item active" role="option" aria-selected="true">
+      <img src="https://flagcdn.com/w80/fr.png" alt="" class="lang-flag-circle" width="40" height="40" loading="lazy">
+      <div class="lang-label-group">
+        <span class="lang-native">Français</span>
+        <span class="lang-translated">French</span>
+      </div>
+    </a>
+    <a href="/zh/index.html" class="lang-option-item" role="option" aria-selected="false">
+      <img src="https://flagcdn.com/w80/cn.png" alt="" class="lang-flag-circle" width="40" height="40" loading="lazy">
+      <div class="lang-label-group">
+        <span class="lang-native">中文</span>
+        <span class="lang-translated">Chinese</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<nav id="mobile-menu" aria-label="Navigation mobile" role="navigation">
+  <a href="/fr/index.html" class="active">Accueil</a>
+  <a href="/fr/about.html">Qui Sommes-Nous</a>
+  <a href="/fr/services.html">Services</a>
+  <a href="/fr/contact.html">Contact</a>
+  <hr class="mob-lang-separator">
+  <a href="/index.html" class="mob-lang-item">English</a>
+  <a href="/ar/index.html" class="mob-lang-item">العربية</a>
+  <a href="/es/index.html" class="mob-lang-item">Español</a>
+  <a href="#" class="mob-lang-item mob-lang-active" aria-current="true">→ Français (actuel)</a>
+  <a href="/zh/index.html" class="mob-lang-item">中文</a>
+  <a href="/fr/contact.html" class="mob-cta">Obtenir un Devis Maintenant →</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-diagonal" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <!-- Left -->
+    <div class="hero-content">
+      <h1 id="hero-heading">
+        Khowatir <span class="line2">Logistics</span>
+        <span class="line3">Guidés par la Confiance</span>
+      </h1>
+      <p class="hero-sub">Fret aérien et maritime, Dédouanement, Transit et Transport Terrestre spécialisé avec tous types de camions. Nous gérons le parcours de votre fret Porte à Porte avec un professionnalisme de classe mondiale.</p>
+      <div class="hero-actions">
+        <a href="/fr/contact.html" class="btn-primary">
+          Obtenir un Devis Maintenant
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/fr/services.html" class="btn-ghost">Explorer les Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">100%</div>
+          <div class="hero-stat-label">Porte à Porte</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">5+</div>
+          <div class="hero-stat-label">Verticales de Service</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">KSA</div>
+          <div class="hero-stat-label">Experts en Douane</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">Tous</div>
+          <div class="hero-stat-label">Types de Fret</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: hero visual image -->
+   <div class="hero-visual" aria-hidden="true">
+    <img src="../images/51.webp" alt="Khowatir Logistics Cargo" style="width:100%;height:100%;object-fit:cover;border-radius:var(--rl);box-shadow:0 24px 64px rgba(0,0,0,.35);">
+</div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES STRIP ═══ -->
+<section class="services-strip" aria-labelledby="strip-heading">
+  <div class="section-inner">
+    <div class="strip-header fade-up">
+      <div class="eyebrow">Ce Que Nous Faisons</div>
+      <h2 class="section-title" id="strip-heading">Cinq Capacités Principales</h2>
+      <p class="section-sub">Du fret ordinaire aux expéditions les plus complexes — un partenaire, zéro lacune.</p>
+    </div>
+    <div class="strip-grid">
+
+      <a href="/fr/services.html" class="strip-card fade-up" style="transition-delay:.05s">
+        <div class="strip-card-img" style="background-image:url('../images/21.avif')"></div>
+        <div class="strip-card-body">
+          <div class="strip-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Fret International</h3>
+          <p>Air &amp; Mer — import &amp; export sur toutes les routes mondiales, porte à porte.</p>
+        </div>
+      </a>
+
+      <a href="/fr/services.html" class="strip-card fade-up" style="transition-delay:.1s">
+        <div class="strip-card-img" style="background-image:url('../images/14.webp')"></div>
+        <div class="strip-card-body">
+          <div class="strip-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Dédouanement</h3>
+          <p>Tous les ports terrestres, maritimes et aériens de KSA — conformité totale, zéro délai.</p>
+        </div>
+      </a>
+
+      <a href="/fr/services.html" class="strip-card fade-up" style="transition-delay:.15s">
+        <div class="strip-card-img" style="background-image:url('../images/2.avif')"></div>
+        <div class="strip-card-body">
+          <div class="strip-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Transport Terrestre</h3>
+          <p>Tous types de camions — frigorifique, sec, plateau et transport lourd.</p>
+        </div>
+      </a>
+
+      <a href="/fr/services.html" class="strip-card fade-up" style="transition-delay:.2s">
+        <div class="strip-card-img" style="background-image:url('../images/52.webp')"></div>
+        <div class="strip-card-body">
+          <div class="strip-card-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>Marchandises Conventionnelles</h3>
+          <p>OOG, transport lourd et équipements industriels — manutention spécialisée.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" aria-labelledby="about-heading">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-text fade-up">
+        <div class="eyebrow">Qui Sommes-Nous</div>
+        <h2 class="section-title" id="about-heading">Un Écosystème Logistique Intégré</h2>
+        <p>Chez Khowatir Logistics, nous fournissons un écosystème logistique intégré conçu pour répondre aux aspirations du secteur des affaires. Nous combinons une profonde expertise en réglementation douanière avec des solutions innovantes de transport.</p>
+        <p>Que votre fret traverse les océans ou emprunte des voies terrestres, nous garantissons qu'il arrive en toute sécurité, efficacement et à temps — depuis le pays d'origine directement jusqu'à votre entrepôt.</p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-num">100%</div>
+            <div class="pillar-label">Porte à Porte</div>
+            <div class="pillar-note">Enlèvement en usine jusqu'à la livraison en entrepôt</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">KSA</div>
+            <div class="pillar-label">Tous les Ports</div>
+            <div class="pillar-note">Dédouanement terrestre, maritime et aérien</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">24/7</div>
+            <div class="pillar-label">Mises à Jour</div>
+            <div class="pillar-note">Suivi des expéditions en temps réel</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">5+</div>
+            <div class="pillar-label">Verticales</div>
+            <div class="pillar-note">Des matières dangereuses aux charges lourdes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual fade-up" style="transition-delay:.15s">
+        <div class="about-card">
+          <div class="about-card-title">Pourquoi Khowatir ?</div>
+          <div class="about-card-body">Un seul partenaire pour l'ensemble de la chaîne d'approvisionnement — de la conformité à la livraison finale.</div>
+
+          <div class="about-line">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Expertise approfondie en réglementation douanière KSA
+          </div>
+          <div class="about-line">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Spécialistes en produits chimiques et marchandises dangereuses (IMDG/IATA)
+          </div>
+          <div class="about-line">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Flotte diversifiée : frigorifique, sec, plateau et transport lourd
+          </div>
+          <div class="about-line">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Transit transfrontalier et transport de véhicules sous régime douanier
+          </div>
+          <div class="about-line">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Contrats avec les principales compagnies maritimes mondiales
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" aria-labelledby="services-heading">
+  <div class="section-inner">
+
+    <div class="services-header fade-up">
+      <div>
+        <div class="eyebrow">Ce Que Nous Faisons</div>
+        <h2 class="section-title" id="services-heading">Cinq Capacités Principales</h2>
+        <p class="section-sub">Du fret ordinaire aux expéditions les plus complexes — un partenaire, zéro lacune.</p>
+      </div>
+      <a href="/fr/services.html" class="btn-primary" style="white-space:nowrap">
+        Tous les Services
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Card 1 -->
+      <div class="service-card fade-up">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Fret International</h3>
+        <p>Nous connectons votre entreprise à tous les continents via le fret aérien et maritime — vers et depuis tous les coins du monde.</p>
+        <ul class="card-bullets">
+          <li>Porte à porte : enlèvement en usine jusqu'à la livraison en entrepôt</li>
+          <li>Import &amp; export sur toutes les grandes routes commerciales</li>
+          <li>Contrats avec les principales compagnies maritimes pour les meilleures tarifs</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card fade-up" style="transition-delay:.1s">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Marchandises Dangereuses et Produits Chimiques</h3>
+        <p>Nous expédions et transportons ce que d'autres hésitent à traiter — spécialistes en produits chimiques, parfums et matières dangereuses.</p>
+        <ul class="card-bullets">
+          <li>Manutention conforme IMDG et IATA DGR</li>
+          <li>Toutes classifications autorisées selon la réglementation KSA</li>
+          <li>Documentation spécialisée et conformité</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 — featured -->
+      <div class="service-card featured fade-up" style="transition-delay:.2s">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Transport Terrestre</h3>
+        <p>Notre spécialité. Flexibilité et réactivité pour exécuter toutes les opérations de transport avec une précision extrême.</p>
+        <ul class="card-bullets">
+          <li>Tous types de camions — chargements complets et partiels</li>
+          <li>Flottes de fret frigorifique et sec</li>
+          <li>Plateau pour charges industrielles hors gabarit</li>
+        </ul>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card fade-up" style="transition-delay:.3s">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3>Marchandises Conventionnelles</h3>
+        <p>Expertise spécialisée dans le traitement des expéditions hors gabarit (OOG) et des machines lourdes.</p>
+        <ul class="card-bullets">
+          <li>Études de route et gestion des autorisations</li>
+          <li>Machines industrielles et lignes de production</li>
+          <li>Exportation et importation d'équipements lourds</li>
+        </ul>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card fade-up" style="transition-delay:.4s">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Dédouanement et Transit</h3>
+        <p>Accomplissement des procédures dans tous les ports terrestres, maritimes et aériens de KSA avec une expertise complète en conformité.</p>
+        <ul class="card-bullets">
+          <li>Dédouanement standard dans tous les ports de KSA</li>
+          <li>Fret en transit transfrontalier et véhicules sous régime douanier</li>
+          <li>Gestion de la conformité réglementaire totale</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="why" aria-labelledby="why-heading">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="eyebrow">Pourquoi Nous Choisir</div>
+      <h2 class="section-title" id="why-heading">Conçu pour les Cargaisons Complexes</h2>
+      <p class="section-sub">Nous excellons là où les autres hésitent. Nos points forts sont ceux qui comptent quand les enjeux sont élevés.</p>
+    </div>
+    <div class="why-grid">
+
+      <div class="why-card fade-up" style="transition-delay:.05s">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h4>Solutions Porte à Porte</h4>
+        <p>Nous gérons l'intégralité du parcours depuis le pays d'origine jusqu'à votre entrepôt — responsabilité totale, zéro intermédiaire.</p>
+      </div>
+
+      <div class="why-card fade-up" style="transition-delay:.1s">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>La Capacité à Relever les Défis</h4>
+        <p>Nous transportons des produits chimiques et matières dangereuses nécessitant des précautions particulières — ce que les autres évitent, c'est notre spécialité.</p>
+      </div>
+
+      <div class="why-card fade-up" style="transition-delay:.15s">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h4>Des Camions pour Chaque Besoin</h4>
+        <p>Une flotte diversifiée comprenant des camions frigorifiques, secs, plateaux et de transport lourd — adaptée à tous les types et tailles de cargaison.</p>
+      </div>
+
+      <div class="why-card fade-up" style="transition-delay:.2s">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h4>Mises à Jour Étape par Étape</h4>
+        <p>Engagement total à vous tenir informé avec des mises à jour de statut continues et en temps réel sur chaque expédition.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<div class="cta-band fade-up">
+  <div class="section-inner">
+    <h2>Prêt à Faire Bouger votre Fret ?</h2>
+    <p>Contactez notre équipe pour un devis rapide et personnalisé — nous répondons dans l'heure.</p>
+    <a href="/fr/contact.html" class="btn-white">
+      Obtenir un Devis Maintenant
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="nav-logo" style="pointer-events:none">
+          <div class="logo-mark" aria-hidden="true">
+            <img src="../images/56.webp" alt="Khowatir Logistics" class="logo-img">
+          </div>
+          <div>
+            <span class="logo-sub">Votre passerelle vers le monde</span>
+          </div>
+        </div>
+        <p>Solutions logistiques mondiales de confiance basées sur le professionnalisme, l'intégrité et l'excellence opérationnelle en KSA.</p>
+        <div class="footer-contact">
+          <a href="tel:+966569393255">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.77 12 19.79 19.79 0 0 1 1.63 3.18a2 2 0 0 1 1.99-2H6.6a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.36-1.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15.92z"/></svg>
+            +966 569 393 255
+          </a>
+          <a href="https://wa.me/966569393255">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
+          </a>
+          <a href="mailto:contact@khowatirlogistics.com">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            contact@khowatirlogistics.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Liens Rapides</h5>
+        <ul>
+          <li><a href="/fr/index.html">Accueil</a></li>
+          <li><a href="/fr/about.html">Qui Sommes-Nous</a></li>
+          <li><a href="/fr/services.html">Services</a></li>
+          <li><a href="/fr/contact.html">Nous Contacter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="/fr/services.html">Fret International</a></li>
+          <li><a href="/fr/services.html">Marchandises Dangereuses</a></li>
+          <li><a href="/fr/services.html">Transport Terrestre</a></li>
+          <li><a href="/fr/services.html">Marchandises Conventionnelles</a></li>
+          <li><a href="/fr/services.html">Dédouanement</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Bureau Régional</h5>
+        <ul>
+          <li>3rd Floor, Office #15</li>
+          <li>Alabdulqader Business Center</li>
+          <li>4168 Abdulrahman Al Dakhil Rd.</li>
+          <li>P.O. Box: 687</li>
+          <li>Al Khobar 34226 – KSA</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Khowatir Logistics. Tous Droits Réservés.</span>
+      <span>Développé avec ❤️ par <a href="https://alkhowatir.store/" target="_blank" rel="noopener">Khowatir for Digital Solutions</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<!-- BACK TO TOP -->
+<a href="#" id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
+<script>
+(function () {
+  /* Nav scroll */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Hamburger */
+  var btn = document.getElementById('hamburger');
+  var menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+
+  /* Close mobile menu on link click */
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* Intersection observer for fade-up */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(function (el) { io.observe(el); });
+})();
+  /* ── Motion Trail ── */
+  (function(){
+    var trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    document.body.appendChild(trail);
+    var TRAIL_SIZES=[10,8,7,6,5,4];
+    var TRAIL_OPACITIES=[0.55,0.45,0.35,0.25,0.18,0.12];
+    var TRAIL_COUNT = 6;
+    var trailDots = [];
+    for(var i=0;i<TRAIL_COUNT;i++){
+      var d = document.createElement('div');
+      d.className = 'cursor-trail-dot';
+      var size = TRAIL_SIZES[i];
+      var half = size / 2;
+      d.style.cssText = 'width:'+size+'px;height:'+size+'px;opacity:'+TRAIL_OPACITIES[i]+';';
+      trail.appendChild(d);
+      trailDots.push({el:d, x:window.innerWidth/2, y:window.innerHeight/2, half:half});
+    }
+    var mx=window.innerWidth/2, my=window.innerHeight/2;
+    var TRAIL_LERP=[0.4,0.3,0.22,0.16,0.12,0.08];
+    function loop(){
+      var prevX=mx, prevY=my;
+      for(var i=0;i<TRAIL_COUNT;i++){
+        var td=trailDots[i];
+        td.x+=(prevX-td.x)*TRAIL_LERP[i];
+        td.y+=(prevY-td.y)*TRAIL_LERP[i];
+        td.el.style.transform='translate('+(td.x-td.half)+'px,'+(td.y-td.half)+'px)';
+        prevX=td.x; prevY=td.y;
+      }
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+    loop();
+  })();
+
+  /* ── Back to Top ── */
+  (function(){
+    var btn=document.getElementById('back-to-top');
+    if(!btn) return;
+    window.addEventListener('scroll',function(){
+      btn.classList.toggle('visible', window.scrollY>300);
+    },{passive:true});
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  })();
+
+/* ── Language Selector (modal card) v2 ── */
+(function() {
+  var overlay = document.getElementById('langModalOverlay');
+  var card    = document.getElementById('langModalCard');
+  if (!overlay || !card) return;
+  function openModal() {
+    overlay.classList.add('open'); card.classList.add('open');
+    document.querySelectorAll('.lang-selector-btn').forEach(function(b){ b.setAttribute('aria-expanded','true'); });
+  }
+  function closeModal() {
+    overlay.classList.remove('open'); card.classList.remove('open');
+    document.querySelectorAll('.lang-selector-btn').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+  }
+  document.querySelectorAll('.lang-selector-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.stopPropagation(); openModal(); });
+  });
+  document.getElementById('langClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+})();
+
+</script>
+
+<script>
+/* ── Dark Mode ── */
+(function(){
+  var root = document.documentElement;
+  function applyTheme(t){ root.setAttribute('data-theme', t); localStorage.setItem('kl-theme', t); updateBtn(); }
+  function updateBtn(){ var b=document.getElementById('theme-toggle'); if(!b) return; }
+  var saved = localStorage.getItem('kl-theme');
+  if(saved){ applyTheme(saved); }
+  else {
+    var pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyTheme(pref);
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e){
+    if(!localStorage.getItem('kl-theme-manual')) applyTheme(e.matches ? 'dark' : 'light');
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('theme-toggle');
+    if(btn){ btn.addEventListener('click', function(){
+      var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('kl-theme-manual','1');
+      applyTheme(cur);
+    }); }
+    
+  });
+})();
+</script>
+
+</body>
+</html>
